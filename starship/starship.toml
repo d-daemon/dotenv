@@ -1,0 +1,256 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+format = """\
+[](bg:background fg:mint)\
+[ ](bg:mint fg:dark_text)\
+[](fg:mint bg:navy)\
+$time\
+[](fg:navy bg:bright_blue)\
+$python\
+$nodejs\
+$bun\
+$deno\
+$c\
+$golang\
+$rust\
+$zig\
+$java\
+$kotlin\
+$scala\
+$dotnet\
+$ruby\
+$php\
+$swift\
+$lua\
+$dart\
+$elixir\
+$erlang\
+$haskell\
+$julia\
+$rlang\
+$perl\
+$crystal\
+$nim\
+$ocaml\
+$elm\
+$purescript\
+$solidity\
+$gleam\
+$mojo\
+$directory\
+[](fg:bright_blue bg:pale_yellow)\
+$git_branch\
+$git_status\
+$git_metrics\
+[](fg:pale_yellow bg:background)\
+$character\
+"""
+
+# Wait 100 milliseconds for starship to check files under the current directory
+scan_timeout = 100
+
+# Blank line at the start of the prompt
+add_newline = true
+
+# Set custom color palette
+palette = 'colormypencils'
+
+# Define custom colors
+[palettes.colormypencils]
+background = '#030B16'
+mint = '#7DF9AA'
+dark_text = '#090c0c'
+navy = '#1C3A5E'
+bright_blue = '#3B76F0'
+pale_yellow = '#FCF392'
+mustard = '#af8700'
+light_text = '#E4E4E4'
+time_background = '#1d2230'
+time_accent = '#8DFBD2'
+success_green = '#008000'
+error_red = '#E84D44'
+muted_background = '#262626'
+
+[directory]
+format = "[  $path ]($style)"
+style = "fg:light_text bg:bright_blue"
+truncation_length = 5  # Truncate long paths to the last 5 segments
+truncation_symbol = "…/"
+
+[git_branch]
+format = '[ $symbol$branch(:$remote_branch) ]($style)'
+symbol = "  "
+style = "fg:navy bg:pale_yellow"
+
+[git_status]
+format = '[$all_status]($style)'
+style = "fg:navy bg:pale_yellow"
+
+[git_metrics]
+format = "([+$added]($added_style))[]($added_style)"
+added_style = "fg:navy bg:pale_yellow"
+deleted_style = "fg:error_red bg:muted_background"
+disabled = false
+
+[hg_branch]
+format = "[ $symbol$branch ]($style)"
+symbol = " "
+
+[cmd_duration]
+format = "[  $duration ]($style)"
+style = "fg:light_text bg:time_background"
+
+[character]
+success_symbol = '[ ➜](bold success_green) '
+error_symbol = '[ ✗](error_red) '
+
+[time]
+disabled = false
+time_format = "%r" # HH:MM:SS AM|PM
+style = "bg:time_background"
+format = '[[ 󱑍 $time ](bg:navy fg:time_accent)]($style)'
+
+[python]
+format = "[ 󰌠 $virtualenv ($version) ]($style)"
+style = "fg:light_text bg:bright_blue"
+
+[nodejs]
+format = "[  $version ]($style)"
+style = "fg:light_text bg:bright_blue"
+
+[bun]
+format = "[ $symbol$version ]($style)"
+style = "fg:light_text bg:bright_blue"
+
+[deno]
+format = "[ $symbol$version ]($style)"
+style = "fg:light_text bg:bright_blue"
+
+[c]
+format = "[  $version ]($style)"
+style = "fg:light_text bg:bright_blue"
+
+[golang]
+format = "[  $version ]($style)"
+style = "fg:light_text bg:bright_blue"
+
+[rust]
+format = "[  $version ]($style)"
+style = "fg:light_text bg:bright_blue"
+
+[zig]
+format = "[ $symbol$version ]($style)"
+style = "fg:light_text bg:bright_blue"
+
+[java]
+format = "[  $version ]($style)"
+style = "fg:light_text bg:bright_blue"
+
+[kotlin]
+format = "[  $version ]($style)"
+style = "fg:light_text bg:bright_blue"
+
+[scala]
+format = "[ $symbol$version ]($style)"
+style = "fg:light_text bg:bright_blue"
+
+[dotnet]
+format = "[  $version ]($style)"
+style = "fg:light_text bg:bright_blue"
+
+[ruby]
+format = "[  $version ]($style)"
+style = "fg:light_text bg:bright_blue"
+
+[php]
+format = "[  $version ]($style)"
+style = "fg:light_text bg:bright_blue"
+
+[swift]
+format = "[  $version ]($style)"
+style = "fg:light_text bg:bright_blue"
+
+[lua]
+format = "[  $version ]($style)"
+style = "fg:light_text bg:bright_blue"
+
+[dart]
+format = "[ $symbol$version ]($style)"
+style = "fg:light_text bg:bright_blue"
+
+[elixir]
+format = "[ $symbol$version ]($style)"
+style = "fg:light_text bg:bright_blue"
+
+[erlang]
+format = "[ $symbol$version ]($style)"
+style = "fg:light_text bg:bright_blue"
+
+[haskell]
+format = "[ $symbol$version ]($style)"
+style = "fg:light_text bg:bright_blue"
+
+[julia]
+format = "[ $symbol$version ]($style)"
+style = "fg:light_text bg:bright_blue"
+
+[rlang]
+format = "[ $symbol$version ]($style)"
+style = "fg:light_text bg:bright_blue"
+
+[perl]
+format = "[ $symbol$version ]($style)"
+style = "fg:light_text bg:bright_blue"
+
+[crystal]
+format = "[ $symbol$version ]($style)"
+style = "fg:light_text bg:bright_blue"
+
+[nim]
+format = "[ $symbol$version ]($style)"
+style = "fg:light_text bg:bright_blue"
+
+[ocaml]
+format = "[ $symbol$version ]($style)"
+style = "fg:light_text bg:bright_blue"
+
+[elm]
+format = "[ $symbol$version ]($style)"
+style = "fg:light_text bg:bright_blue"
+
+[purescript]
+format = "[ $symbol$version ]($style)"
+style = "fg:light_text bg:bright_blue"
+
+[solidity]
+format = "[ $symbol$version ]($style)"
+style = "fg:light_text bg:bright_blue"
+
+[gleam]
+format = "[ $symbol$version ]($style)"
+style = "fg:light_text bg:bright_blue"
+
+[mojo]
+format = "[ $symbol$version ]($style)"
+style = "fg:light_text bg:bright_blue"
+
+[username]
+style_user = "fg:mint bg:navy"
+style_root = "fg:error_red bg:navy"
+format = "[ $user ]($style)"
+show_always = true
+
+[hostname]
+ssh_only = false
+format = "[ @$hostname ]($style)"
+style = "fg:mint bg:navy"
+
+[memory_usage]
+format = "[ 󰍛 $ram ]($style)"
+style = "fg:light_text bg:bright_blue"
+threshold = 75
+
+[custom.weather]
+command = "curl -s wttr.in?format=3"
+format = "[ $output ]($style)"
+style = "fg:mint bg:navy"
