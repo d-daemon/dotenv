@@ -1,0 +1,35 @@
+root = true
+
+[*]
+charset = utf-8
+# end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# Standard Shell Scripts (Google Shell Style Guide defaults)
+# like -i=4
+[*.{sh,bash,zsh}]
+indent_style = space
+indent_size = 4
+
+# shfmt-specific flags
+shell_variant = auto       # Equivalent to -ln (bash/posix/mksh/bats/zsh, default auto)
+binary_next_line = true    # Equivalent to -bn (binary ops like && and | start a line)
+switch_case_indent = true  # Equivalent to -ci (indent switch cases)
+space_redirects = true     # Equivalent to -sr (redirect operators followed by a space)
+keep_padding = true        # Equivalent to -kp (keep column alignment paddings)
+function_next_line = false # Equivalent to -fn (place function opening braces on a new line)
+minify = true              # Equivalent to -mn (minify the script)
+
+# Dockerfile (opt-in in shell-format-rev)
+[Dockerfile]
+indent_style = space
+indent_size = 4
+binary_next_line = true
+
+# Ignore the entire "third_party" directory when calling shfmt on directories,
+# such as "shfmt -l -w .". When formatting files directly,
+# like "shfmt -w third_party/foo.sh" or "shfmt --filename=third_party/foo.sh",
+# the ignore logic is applied only when the --apply-ignore flag is given.
+[third_party/**]
+ignore = true
