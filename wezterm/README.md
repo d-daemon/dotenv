@@ -2,10 +2,11 @@
 
 ![WezTerm](https://img.shields.io/badge/WezTerm-%234E49EE.svg?style=flat&logo=wezterm&logoColor=white)
 
-WezTerm looks for `~/.wezterm.lua` on macOS. From the repository root, copy the starter config into place:
+WezTerm looks for `~/.wezterm.lua` on macOS. From the repository root, create a symlink to the configuration file:
 
 ```sh
-cp wezterm/.wezterm.lua ~/.wezterm.lua
+ln -s "$HOME/Desktop/GitHub/dotenv/wezterm/.wezterm.lua" \
+  "$HOME/.config/wezterm/.wezterm.lua"
 ```
 
 Alternatively, set the `WEZTERM_CONFIG_FILE` environment variable to point to the configuration file:

@@ -9,8 +9,16 @@ config-version = 2
 # You can use it to add commands that run after AeroSpace startup.
 # Available commands : https://nikitabobko.github.io/AeroSpace/commands
 after-startup-command = [
+  'exec-and-forget sketchybar',
   'layout --workspace B --root v_tiles',
   'layout --workspace C --root h_accordion',
+]
+
+# Notify Sketchybar about workspace change
+exec-on-workspace-change = [
+  '/bin/bash',
+  '-c',
+  'sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE',
 ]
 
 # Start AeroSpace at login
@@ -18,7 +26,7 @@ start-at-login = true
 
 # Automatically reload the config when the config file is saved
 # After setting this to true, reload once manually to start the auto-reloading
-auto-reload-config = false
+auto-reload-config = true
 
 # Normalizations. See: https://nikitabobko.github.io/AeroSpace/guide#normalization
 enable-normalization-flatten-containers                         = true
@@ -62,7 +70,7 @@ persistent-workspaces = [
   "3",
   "4",
   "B", # Browser
-  "C", # Chat (e.g., Discord, WhatsApp
+  "C", # Chat (e.g., Discord, WhatsApp)
   "M", # Music
   "T", # Terminal/IDE
 ]
@@ -87,12 +95,16 @@ key-mapping.preset = 'qwerty'
 #                 Monitor pattern is the same as for 'workspace-to-monitor-force-assignment'.
 #                 See:
 #                 https://nikitabobko.github.io/AeroSpace/guide#assign-workspaces-to-monitors
-gaps.inner.horizontal = 0
-gaps.inner.vertical   = 0
-gaps.outer.left       = 0
-gaps.outer.bottom     = 0
-gaps.outer.top        = 0
-gaps.outer.right      = 0
+gaps.inner.horizontal = 8
+gaps.inner.vertical = 8
+gaps.outer.left = 8
+gaps.outer.bottom = 8
+gaps.outer.top = [
+  { monitor."built-in" = 10 },
+  { monitor."main" = 40 },
+  40,
+]
+gaps.outer.right = 8
 # gaps.inner.horizontal = 10
 # gaps.inner.vertical =   10
 # gaps.outer.left =       10
@@ -249,3 +261,40 @@ alt-shift-l = ['join-with right', 'mode main']
 down       = 'volume down'
 up         = 'volume up'
 shift-down = ['volume set 0', 'mode main']
+
+# Default application-to-workspace assignment
+
+# [[on-window-detected]]
+# if.app-id = 'com.google.Chrome'
+# run = ['move-node-to-workspace B']
+
+[[on-window-detected]]
+if.app-id = 'com.hnc.Discord'
+run = ['move-node-to-workspace C']
+
+[[on-window-detected]]
+if.app-id = 'net.whatsapp.WhatsApp'
+run = ['move-node-to-workspace C']
+
+[[on-window-detected]]
+if.app-id = 'com.apple.MobileSMS'
+run = ['move-node-to-workspace C']
+
+[[on-window-detected]]
+if.app-id = 'com.spotify.client'
+run = ['move-node-to-workspace M']
+
+[[on-window-detected]]
+if.app-id = 'com.ui.uid.authenticator'
+run = ['layout floating']
+
+# Force certain workspaces to certain monitors
+[workspace-to-monitor-force-assignment]
+1 = "main"
+2 = "main"
+3 = "main"
+4 = "main"
+B = "main"
+C = "secondary"
+M = "main"
+T = "main"

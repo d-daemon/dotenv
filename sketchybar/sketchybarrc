@@ -1,0 +1,241 @@
+#!/bin/bash
+
+PLUGIN_DIR="$CONFIG_DIR/plugins"
+ITEM_DIR="$CONFIG_DIR/items"
+source "$CONFIG_DIR/colors.sh" || exit 1
+
+# Choose the appearance restored on reload: full or floating.
+BAR_STYLE="floating"
+
+# Toggle Plugins
+SHOW_APPLE_MENU=true
+SHOW_CENTER_ICON=false
+SHOW_FOCUSED_APP=true
+SHOW_SPOTIFY=true
+SHOW_VPN=true
+SHOW_NETWORK=true
+SHOW_WEATHER=false
+SHOW_BATTERY=true
+SHOW_VOLUME=true
+SHOW_CLOCK=true
+
+# Sketchybar Configuration
+sketchybar --bar \
+  position=top height=36 blur_radius=30 color="$BAR_COLOR" \
+  border_width=1 border_color="$BORDER_COLOR" padding_left=10 padding_right=10
+bash "$PLUGIN_DIR/bar_style.sh" "$BAR_STYLE" || exit 1
+
+# Default Item Configuration
+sketchybar --default \
+  padding_left=3 padding_right=3 \
+  icon.font="Hack Nerd Font:Bold:15.0" \
+  label.font="Hack Nerd Font:Bold:12.0" \
+  icon.color="$WHITE" label.color="$WHITE" \
+  icon.padding_left=6 icon.padding_right=4 \
+  label.padding_left=2 label.padding_right=8
+
+sketchybar --add event aerospace_workspace_change
+sketchybar --add event spotify_change com.spotify.client.PlaybackStateChanged
+
+# AeroSpace Configuration
+if ! monitors=$(aerospace list-monitors --format '%{monitor-id}|%{monitor-appkit-nsscreen-screens-id}'); then
+  echo "sketchybarrc: could not list AeroSpace monitors" >&2
+  exit 1
+fi
+
+# Show Apple Menu
+if [ "$SHOW_APPLE_MENU" = true ]; then
+  POPUP_CLICK_SCRIPT="sketchybar --set \$NAME popup.drawing=toggle"
+  POPUP_OFF="sketchybar --set apple.logo popup.drawing=off"
+
+  # 1. Parent Apple Logo Item
+  sketchybar --add item apple.logo left \
+    --set apple.logo icon="" \
+    icon.font="SF Pro:Semibold:20.0" \
+    label.drawing=off \
+    click_script="$POPUP_CLICK_SCRIPT" \
+    popup.background.border_width=2 \
+    popup.background.corner_radius=8 \
+    popup.background.border_color=0xff45475a \
+    popup.background.color=0xee1e1e2e \
+    popup.blur_radius=20
+
+  # 2. Popup Menu Items
+  ## About This Mac
+  sketchybar --add item apple.about popup.apple.logo \
+    --set apple.about icon="  " \
+    label="About This Mac" \
+    click_script="open -a 'About This Mac'; $POPUP_OFF"
+
+  ## System Settings
+  sketchybar --add item apple.prefs popup.apple.logo \
+    --set apple.prefs icon="  " \
+    label="System Settings" \
+    click_script="open -a 'System Settings'; $POPUP_OFF"
+
+  ## Activity Monitor
+  sketchybar --add item apple.activity popup.apple.logo \
+    --set apple.activity icon="  " \
+    label="Activity Monitor" \
+    click_script="open -a 'Activity Monitor'; $POPUP_OFF"
+
+  ## Force Quit Applications
+  sketchybar --add item apple.forcequit popup.apple.logo \
+    --set apple.forcequit icon="  " \
+    label="Force Quit Applications" \
+    click_script="osascript -e 'tell application \"System Events\" to key code 53 using {command down, option down}'; $POPUP_OFF"
+
+  ## Sleep
+  sketchybar --add item apple.sleep popup.apple.logo \
+    --set apple.sleep icon="  " \
+    label="Sleep" \
+    click_script="pmset sleepnow; $POPUP_OFF"
+
+  ## Restart
+  sketchybar --add item apple.restart popup.apple.logo \
+    --set apple.restart icon="  " \
+    label="Restart" \
+    click_script="osascript -e 'tell app \"System Events\" to restart'; $POPUP_OFF"
+
+  ## Shut Down
+  sketchybar --add item apple.shutdown popup.apple.logo \
+    --set apple.shutdown icon="  " \
+    label="Shut Down" \
+    click_script="osascript -e 'tell app \"System Events\" to shut down'; $POPUP_OFF"
+
+  ## Lock Screen
+  sketchybar --add item apple.lock popup.apple.logo \
+    --set apple.lock icon="  " \
+    label="Lock Screen" \
+    click_script="pmset displaysleepnow; $POPUP_OFF"
+
+  sketchybar --subscribe apple.logo mouse.exited.global front_app_switched \
+    --set apple.logo script="sketchybar --set \$NAME popup.drawing=off"
+fi
+
+# Center Icon Configuration
+if [ "$SHOW_CENTER_ICON" = true ]; then
+  sketchybar --add item swap e \
+    --set swap icon="" label.font="Hack Nerd Font:Italic:13.0" \
+    icon.color="$MUTED_COLOR" label.color="$MUTED_COLOR"
+fi
+
+# AeroSpace Workspace Configuration
+while IFS='|' read -r monitor display; do
+  [ -n "$monitor" ] || continue
+  if ! workspaces=$(aerospace list-workspaces --monitor "$monitor"); then
+    echo "sketchybarrc: could not list workspaces for monitor $monitor" >&2
+    exit 1
+  fi
+  while IFS= read -r sid; do
+    [ -n "$sid" ] || continue
+    printf -v quoted_sid '%q' "$sid"
+    sketchybar --add item "space.$sid" left \
+      --set "space.$sid" \
+      display="$display" \
+      background.drawing=on \
+      background.color="$ITEM_BG_COLOR" \
+      background.corner_radius=9 \
+      background.height=26 \
+      icon="$sid" \
+      label.font="sketchybar-app-font:Regular:15.0" \
+      label.padding_left=3 \
+      label.padding_right=8 \
+      click_script="aerospace workspace $quoted_sid"
+  done <<<"$workspaces"
+done <<<"$monitors"
+
+sketchybar --add item workspace_refresh left \
+  --set workspace_refresh drawing=off updates=on update_freq=60 \
+  script="$PLUGIN_DIR/aerospace.sh" \
+  --subscribe workspace_refresh aerospace_workspace_change front_app_switched display_change system_woke
+
+# Show Focused App
+if [ "$SHOW_FOCUSED_APP" = true ]; then
+  source "$ITEM_DIR/front_app.sh"
+fi
+
+# Show Spotify Icon
+if [ "$SHOW_SPOTIFY" = true ]; then
+  sketchybar --add item spotify left \
+    --set spotify drawing=off updates=on update_freq=30 \
+    icon="󰓇" icon.color="$SPOTIFY_COLOR" \
+    label.max_chars=38 scroll_texts=on display=active \
+    script="$PLUGIN_DIR/spotify.sh" click_script="open -a Spotify" \
+    --subscribe spotify spotify_change system_woke
+fi
+
+# Show Clock
+if [ "$SHOW_CLOCK" = true ]; then
+  sketchybar --add item clock right \
+    --set clock update_freq=10 icon= icon.color="$CLOCK_COLOR" script="$PLUGIN_DIR/clock.sh" \
+    background.drawing=on background.color="$ITEM_BG_COLOR" \
+    background.corner_radius=9 background.height=26
+fi
+
+# Show Volume
+if [ "$SHOW_VOLUME" = true ]; then
+  sketchybar --add item volume right \
+    --set volume script="$PLUGIN_DIR/volume.sh" icon.color="$VOLUME_COLOR" \
+    background.drawing=on background.color="$ITEM_BG_COLOR" \
+    background.corner_radius=9 background.height=26 \
+    popup.align=right popup.blur_radius=30 popup.background.color="$BAR_COLOR" \
+    popup.background.corner_radius=10 popup.background.border_width=1 \
+    popup.background.border_color="$BORDER_COLOR" \
+    click_script="$PLUGIN_DIR/volume_control.sh popup" \
+    --subscribe volume volume_change mouse.exited.global \
+    --add slider volume.level popup.volume 140 \
+    --set volume.level icon.drawing=off label.drawing=off \
+    slider.highlight_color="$VOLUME_COLOR" slider.background.height=6 \
+    slider.background.corner_radius=3 slider.background.color="$ITEM_BG_COLOR" \
+    script="$PLUGIN_DIR/volume_control.sh level" \
+    --subscribe volume.level mouse.clicked \
+    --subscribe volume.level mouse.exited.global \
+    --add item volume.mute popup.volume \
+    --set volume.mute icon.drawing=off label="Mute | Unmute" \
+    click_script="$PLUGIN_DIR/volume_control.sh mute" \
+    --subscribe volume.mute popup.volume mouse.exited.global
+fi
+
+# Show Battery
+if [ "$SHOW_BATTERY" = true ]; then
+  sketchybar --add item battery right \
+    --set battery update_freq=120 icon.color="$BATTERY_COLOR" script="$PLUGIN_DIR/battery.sh" \
+    background.drawing=on background.color="$ITEM_BG_COLOR" \
+    background.corner_radius=9 background.height=26 \
+    --subscribe battery system_woke power_source_change
+fi
+
+# Show Network
+if [ "$SHOW_NETWORK" = true ]; then
+  sketchybar --add item network right \
+    --set network update_freq=30 icon.color="$NETWORK_COLOR" \
+    background.drawing=on background.color="$ITEM_BG_COLOR" \
+    background.corner_radius=9 background.height=26 \
+    script="$PLUGIN_DIR/network_status.sh network" \
+    --subscribe network wifi_change system_woke
+fi
+
+# Show Weather
+if [ "$SHOW_WEATHER" = true ]; then
+  sketchybar --add item weather right \
+    --set weather update_freq=900 icon="" icon.color="$WEATHER_COLOR" label="Weather setup" \
+    background.drawing=on background.color="$ITEM_BG_COLOR" \
+    background.corner_radius=9 background.height=26 \
+    script="$PLUGIN_DIR/weather.sh" \
+    click_script="open https://developer.apple.com/weatherkit/data-source-attribution/" \
+    --subscribe weather system_woke
+fi
+
+# Show VPN
+if [ "$SHOW_VPN" = true ]; then
+  sketchybar --add item vpn right \
+    --set vpn update_freq=30 icon.color="$VPN_COLOR" \
+    background.drawing=on background.color="$ITEM_BG_COLOR" \
+    background.corner_radius=9 background.height=26 \
+    script="$PLUGIN_DIR/network_status.sh vpn" \
+    --subscribe vpn system_woke
+fi
+
+# Update Sketchybar
+sketchybar --update
