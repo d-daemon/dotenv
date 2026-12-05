@@ -1,9 +1,15 @@
 # WezTerm
 
+![WezTerm](https://img.shields.io/badge/WezTerm-%234E49EE.svg?style=flat&logo=wezterm&logoColor=white)
+
 WezTerm looks for `~/.wezterm.lua` on macOS. From the repository root, copy the starter config into place:
 
 ```sh
 cp wezterm/.wezterm.lua ~/.wezterm.lua
 ```
 
-The config uses WezTerm's built-in `tokyonight_night` color scheme.
+Alternatively, set the `WEZTERM_CONFIG_FILE` environment variable to point to the configuration file:
+
+```sh
+export WEZTERM_CONFIG_FILE="/path/to/wezterm/.wezterm.lua"
+```
