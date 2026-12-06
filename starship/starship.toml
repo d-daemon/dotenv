@@ -1,7 +1,7 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
 format = """\
-[](bg:background fg:mint)\
+[](fg:mint)\
 [ ](bg:mint fg:dark_text)\
 [](fg:mint bg:navy)\
 $time\
@@ -42,7 +42,7 @@ $directory\
 $git_branch\
 $git_status\
 $git_metrics\
-[](fg:pale_yellow bg:background)\
+[](fg:pale_yellow)\
 $character\
 """
 

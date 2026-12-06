@@ -1,4 +1,4 @@
-root = true
+root = false
 
 [*]
 charset = utf-8
@@ -10,16 +10,16 @@ trim_trailing_whitespace = true
 # like -i=4
 [*.{sh,bash,zsh}]
 indent_style = space
-indent_size = 4
+indent_size = 2
 
 # shfmt-specific flags
-shell_variant = auto       # Equivalent to -ln (bash/posix/mksh/bats/zsh, default auto)
+shell_variant = zsh        # Equivalent to -ln (bash/posix/mksh/bats/zsh, default auto)
 binary_next_line = true    # Equivalent to -bn (binary ops like && and | start a line)
 switch_case_indent = true  # Equivalent to -ci (indent switch cases)
 space_redirects = true     # Equivalent to -sr (redirect operators followed by a space)
 keep_padding = true        # Equivalent to -kp (keep column alignment paddings)
 function_next_line = false # Equivalent to -fn (place function opening braces on a new line)
-minify = true              # Equivalent to -mn (minify the script)
+minify = false             # Equivalent to -mn (minify the script)
 
 # Dockerfile (opt-in in shell-format-rev)
 [Dockerfile]

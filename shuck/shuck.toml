@@ -1,0 +1,23 @@
+[check]
+# Lint supported embedded shell scripts in non-shell files such as
+# GitHub Actions workflows and composite actions.
+# Default: true
+embedded = true
+
+[per-file-shell]
+# Override shell dialect inference for matching files in check, format, and LSP.
+"scripts/bash/**" = "bash"
+"vendor/**/*.sh" = "sh"
+"dot_z*" = "zsh"
+
+[format]
+# Configure `shuck format` and editor formatting.
+exclude = ["generated/**"] # project-relative globs that should never be formatted
+indent-style = "space"     # tab | space
+indent-width = 2           # used when indent-style = "space"
+binary-next-line = true    # put binary operators on continuation lines
+switch-case-indent = true  # indent case branch bodies
+space-redirects = true     # add spaces around redirection operators
+keep-padding = true        # preserve safe horizontal padding
+function-next-line = false # put function opening braces on their own line
+never-split = false        # prefer compact layouts

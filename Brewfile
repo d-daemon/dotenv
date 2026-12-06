@@ -1,6 +1,5 @@
-tap "asmvik/formulae", "https://github.com/asmvik/homebrew-formulae.git", trusted: true
+tap "ewhauser/tap"
 tap "felixkratz/formulae", "https://github.com/FelixKratz/homebrew-formulae", trusted: true
-tap "liusheng22/wxemoticon"
 tap "nikitabobko/tap"
 # Clone of cat(1) with syntax highlighting and Git integration
 brew "bat"
@@ -14,6 +13,8 @@ brew "crystal"
 brew "curl"
 # Embeddable SQL OLAP Database Management System
 brew "duckdb"
+# Modern, maintained replacement for ls
+brew "eza"
 # Like neofetch, but much faster because written mostly in C
 brew "fastfetch"
 # Simple, fast and user-friendly alternative to find
@@ -34,10 +35,6 @@ brew "gh"
 brew "git"
 # Graph visualization software from AT&T and Bell Labs
 brew "graphviz"
-# Website copier/offline browser
-brew "httrack"
-# C/C++ and Java libraries for Unicode and globalization
-brew "icu4c@77"
 # Implementation of the file(1) command
 brew "libmagic"
 # Powerful, lightweight programming language
@@ -48,10 +45,6 @@ brew "lua-language-server"
 brew "luarocks"
 # Utility for directing compilation
 brew "make"
-# Open-source, cross-platform JavaScript runtime environment
-brew "node"
-# Fast, flexible, config-based cli for linting Markdown/CommonMark files
-brew "markdownlint-cli2"
 # Polyglot runtime manager (asdf rust clone)
 brew "mise"
 # Incremental parsing library
@@ -60,20 +53,12 @@ brew "tree-sitter"
 brew "neovim"
 # Port scanning utility for large networks
 brew "nmap"
-# Manage multiple Node.js versions
-brew "nvm"
 # Create, run, and share large language models (LLMs)
 brew "ollama", restart_service: :changed
-# 7-Zip (high compression file archiver) implementation
-brew "p7zip"
 # Execute binaries from Python packages in isolated environments
 brew "pipx"
 # Fast, disk space efficient package manager
 brew "pnpm"
-# Python version management
-brew "pyenv"
-# Pyenv plugin to manage virtualenv
-brew "pyenv-virtualenv"
 # Tools for and transforming and inspecting PDF files
 brew "qpdf"
 # Cross-platform application and UI framework
@@ -88,12 +73,8 @@ brew "rustup"
 brew "sevenzip"
 # Autoformat shell script source code
 brew "shfmt"
-# Domain Availability Research Tool
-brew "tldx"
 # Official tldr client written in Rust
 brew "tlrc"
-# Terminal multiplexer
-brew "tmux"
 # Parser generator tool
 brew "tree-sitter-cli"
 # Vulnerability scanner for container images, file systems, and Git repos
@@ -106,12 +87,16 @@ brew "uv"
 brew "wget"
 # Access X11 clipboards from the command-line
 brew "xclip"
+# Shell extension to navigate your filesystem faster
+brew "zoxide"
+# Real-time type-ahead completion for Zsh
+brew "zsh-autocomplete"
 # Fish-like fast/unobtrusive autosuggestions for zsh
 brew "zsh-autosuggestions"
+# A fast shell script linter
+brew "ewhauser/tap/shuck-cli", trusted: true
 # Custom macOS statusbar with shell plugin, interaction and graph support
 brew "felixkratz/formulae/sketchybar"
-# macOS 微信表情包工具：抓取 db key / 导出 URL / 导出表情包图片
-brew "liusheng22/wxemoticon/wxemoticon", trusted: true
 # AeroSpace is an i3-like tiling window manager for macOS
 cask "nikitabobko/tap/aerospace", trusted: true
 # Note editor and whiteboard
@@ -128,8 +113,6 @@ cask "gcloud-cli"
 cask "gimp"
 # Screenshot and screen recording tool without upload integrations
 cask "macshot-offline"
-# Knowledge base that works on top of a local folder of plain text Markdown files
-cask "obsidian"
 # Peer to peer Bitorrent client
 cask "qbittorrent"
 # Toolbox companion for QMK Firmware
@@ -229,11 +212,4 @@ vscode "zainchen.json"
 uv "managed-deepagents"
 uv "ruff"
 uv "ty"
-npm "corepack"
-npm "neovim"
-npm "nodaemon"
-npm "npm-check-updates"
-npm "pnpm"
-npm "serve"
-npm "typescript"
-npm "vercel"
+npm "markdownlint-cli2"

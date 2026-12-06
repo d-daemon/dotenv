@@ -101,8 +101,8 @@ gaps.outer.left = 8
 gaps.outer.bottom = 8
 gaps.outer.top = [
   { monitor."built-in" = 10 },
-  { monitor."main" = 40 },
-  40,
+  { monitor."main" = 45 },
+  45,
 ]
 gaps.outer.right = 8
 # gaps.inner.horizontal = 10

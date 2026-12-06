@@ -5,7 +5,7 @@ case "$1" in
     sketchybar --bar margin=0 y_offset=0 corner_radius=0 shadow=off
     ;;
   floating)
-    sketchybar --bar margin=10 y_offset=4 corner_radius=12 shadow=on
+    sketchybar --bar margin=10 y_offset=4 corner_radius=12 shadow=off
     ;;
   *)
     echo "Usage: bash bar_style.sh {full|floating}" >&2

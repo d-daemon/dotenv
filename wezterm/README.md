@@ -5,8 +5,8 @@
 WezTerm looks for `~/.wezterm.lua` on macOS. From the repository root, create a symlink to the configuration file:
 
 ```sh
-ln -s "$HOME/Desktop/GitHub/dotenv/wezterm/.wezterm.lua" \
-  "$HOME/.config/wezterm/.wezterm.lua"
+ln -s ~/Desktop/GitHub/dotenv/wezterm  \
+  ~/.config/wezterm/
 ```
 
 Alternatively, set the `WEZTERM_CONFIG_FILE` environment variable to point to the configuration file:
