@@ -1,6 +1,12 @@
 # ==============================================================================
 # HOMEBREW, PATH & ENVIRONMENT
 # ==============================================================================
+HISTSIZE=10000
+SAVEHIST=10000
+setopt SHARE_HISTORY
+setopt HIST_IGNORE_DUPS
+setopt AUTO_CD
+
 if [[ -x /opt/homebrew/bin/brew ]]; then
   eval "$(/opt/homebrew/bin/brew shellenv)"
 elif [[ -x /usr/local/bin/brew ]]; then
@@ -125,7 +131,7 @@ if [[ -n "${HOMEBREW_PREFIX:-}" && -r "$HOMEBREW_PREFIX/share/zsh-autosuggestion
 fi
 
 # ==============================================================================
-# ALIASES
+# ALIASES AND PLUGINS
 # ==============================================================================
 # alias ll="ls -la"
 # alias ls="eza --color=always --long --git --no-filesize --icons=always --no-time --no-user --no-permissions"
@@ -149,6 +155,14 @@ alias lgtf="ls -l --git -T --header"            # Uncapped full-depth tree
 
 alias ..="cd .."
 alias ...="cd ../.."
+alias ports='lsof -i -P | grep LISTEN'
 alias neofetch="fastfetch"
 alias dbtf="$HOME/.local/bin/dbt"
 alias cls="clear"
+
+source "$HOME/Desktop/GitHub/dotenv/zsh/plugins/clipboard.plugin.zsh"
+source "$HOME/Desktop/GitHub/dotenv/zsh/plugins/copyfile.plugin.zsh"
+source "$HOME/Desktop/GitHub/dotenv/zsh/plugins/copypath.plugin.zsh"
+source "$HOME/Desktop/GitHub/dotenv/zsh/plugins/extract.plugin.zsh"
+source "$HOME/Desktop/GitHub/dotenv/zsh/plugins/mkcd.plugin.zsh"
+
