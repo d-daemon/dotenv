@@ -36,6 +36,7 @@ path=("$HOME/.local/bin" $path)
 
 export STARSHIP_CONFIG="$HOME/.config/starship/starship.toml"
 export WEZTERM_CONFIG_FILE="$HOME/.config/wezterm/wezterm.lua"
+export GPG_TTY=$(tty)
 
 if command -v uv > /dev/null 2>&1; then
   cloud_sdk_python="$(uv python find 3.14)" && export CLOUDSDK_PYTHON="$cloud_sdk_python"
@@ -165,4 +166,3 @@ source "$HOME/Desktop/GitHub/dotenv/zsh/plugins/copyfile.plugin.zsh"
 source "$HOME/Desktop/GitHub/dotenv/zsh/plugins/copypath.plugin.zsh"
 source "$HOME/Desktop/GitHub/dotenv/zsh/plugins/extract.plugin.zsh"
 source "$HOME/Desktop/GitHub/dotenv/zsh/plugins/mkcd.plugin.zsh"
-
