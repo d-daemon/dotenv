@@ -5,6 +5,6 @@
 Zsh looks for `~/.zshrc` on macOS. From the repository root, create a symlink to the configuration file:
 
 ```sh
-ln -s "$HOME/Desktop/GitHub/dotenv/zsh/.zshrc" \
+ln -sfn "$HOME/Desktop/GitHub/dotfile/zsh/.zshrc" \
   "$HOME/.zshrc"
 ```

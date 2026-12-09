@@ -1,4 +1,5 @@
 # Shuck
 
 ```sh
-ln -s $HOME/Desktop/GitHub/dotenv/shuck $HOME/.config/shuck
+ln -sfn $HOME/Desktop/GitHub/dotfile/shuck $HOME/.config/shuck
+```

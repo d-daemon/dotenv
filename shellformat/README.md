@@ -3,5 +3,5 @@
 Add symlink for `.editorconfig`
 
 ```sh
-ln -s "$HOME/Desktop/GitHub/dotenv/shellformat/.editorconfig" "$HOME/.editorconfig"
+ln -sfn "$HOME/Desktop/GitHub/dotfile/shellformat/.editorconfig" "$HOME/.editorconfig"
 ```

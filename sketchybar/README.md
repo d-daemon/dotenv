@@ -3,14 +3,14 @@
 ## Make Plugins Executable
 
 ```sh
-chmod +x ~/Desktop/GitHub/dotenv/sketchybar/plugins/{aerospace.sh,icon_map_fn.sh}
+chmod +x ~/Desktop/GitHub/dotfile/sketchybar/plugins/{aerospace.sh,icon_map_fn.sh}
 ```
 
 ## Backup and Symlink Configuration
 
 ```sh
 mv ~/.config/sketchybar ~/.config/sketchybar.backup &&
-ln -s ~/Desktop/GitHub/dotenv/sketchybar ~/.config/sketchybar
+ln -sfn ~/Desktop/GitHub/dotfile/sketchybar ~/.config/sketchybar
 ```
 
 ## App icons

@@ -1,4 +1,4 @@
-﻿# dotenv
+﻿# dotfile
 
 ![Status](https://img.shields.io/badge/Status-tired-yellow)
 

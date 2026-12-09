@@ -3,12 +3,12 @@
 Export the `Brewfile`
 
 ```sh
-brew bundle dump --file=~/Desktop/GitHub/dotenv/Brewfile --force
+brew bundle dump --file=~/Desktop/GitHub/dotfile/Brewfile --force
 ```
 
 ## Create a symlink to the Brewfile
 
 ```sh
-ln -s "$HOME/Desktop/GitHub/dotenv/Brewfile" \
-  "$HOME/Desktop/GitHub/dotenv/homebrew/Brewfile"
+ln -sfn "$HOME/Desktop/GitHub/dotfile/Brewfile" \
+  "$HOME/Desktop/GitHub/dotfile/homebrew/Brewfile"
 ```
