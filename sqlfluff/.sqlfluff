@@ -17,7 +17,7 @@ nocolor = None
 # Supported dialects https://docs.sqlfluff.com/en/stable/perma/dialects.html
 # Or run 'sqlfluff dialects'
 dialect = bigquery
-# One of [raw|jinja|python|placeholder]
+# One of [raw|jinja|python|dbt|placeholder]
 templater = jinja
 # Comma separated list of rules to check, default to all
 rules = all
