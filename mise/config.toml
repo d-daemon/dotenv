@@ -1,0 +1,36 @@
+[tools]
+mr-boxington = "latest"
+node = "latest"
+pnpm = "latest"
+python = "3.15"
+rust = { version = "latest", mr_boxington = true }
+swift = "latest"
+uv = "latest"
+
+[settings]
+idiomatic_version_file_enable_tools = ["node", "rust", "npm", "swift", "python"]
+color = true
+color_theme = "base16"
+trusted_config_paths = ["/Users/cusco/Desktop/GitHub"]
+jobs = 4
+# experimental = true
+
+[settings.rust]
+rustup_home = "~/.rustup"
+cargo_home = "~/.cargo"
+
+[settings.python]
+uv_venv_auto = "create|source"
+# compile = false # Download precompiled Python binaries instead of compiling from source (faster)
+
+[settings.status]
+missing_tools = "if_other_versions_installed"
+# show_env = false
+# show_tools = false
+
+[env]
+# `tools = true` ensures mise resolves {{ tools.python.path }} after loading [tools]
+CLOUDSDK_PYTHON = { value = "{{ tools.python.path }}/bin/python3", tools = true }
+
+# Ensure uv uses mise's managed Python by default instead of downloading duplicates
+UV_PYTHON = { value = "{{ tools.python.path }}/bin/python3", tools = true }
