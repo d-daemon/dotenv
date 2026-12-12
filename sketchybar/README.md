@@ -17,7 +17,7 @@ ln -sfn ~/Desktop/GitHub/dotfile/sketchybar ~/.config/sketchybar
 
 Install `sketchybar-app-font.ttf` in `~/Library/Fonts` and install Node.js.
 The lookup searches the existing PATH, Homebrew's standard locations, and
-fnm's default Node installation. The workspace scripts read app mappings and
+mise's default Node installation. The workspace scripts read app mappings and
 icon codepoints from the installed font's `APPM` metadata; the legacy icon map
 files are not used. Unknown apps use the font's default icon. Reinstall the font
 and reload SketchyBar after rebuilding it.
